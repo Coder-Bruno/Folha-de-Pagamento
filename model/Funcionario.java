@@ -1,5 +1,7 @@
 package com.bruno.projetos.folha_pagamento.model;
 
+import com.bruno.projetos.folha_pagamento.enums.Cargo;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -13,8 +15,7 @@ public class Funcionario {
     private final LocalDateTime dataDeAdmissao;
     private Cargo cargo;
 
-    public Funcionario(BigDecimal salario, String nome, String cpf){
-        this.salario = salario.add(salario);
+    public Funcionario(String nome, String cpf){
         this.uid = UUID.randomUUID();
         this.nome = nome;
         this.cpf = cpf;
