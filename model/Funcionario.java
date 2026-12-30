@@ -10,17 +10,19 @@ public class Funcionario {
 
     private BigDecimal salario;
     private final UUID uid;
-    private  String nome;
-    private  String cpf;
+    private String nome;
+    private String cpf;
     private final LocalDateTime dataDeAdmissao;
     private Cargo cargo;
 
-    public Funcionario(String nome, String cpf){
+    public Funcionario(String nome, String cpf, Cargo cargo) {
         this.uid = UUID.randomUUID();
         this.nome = nome;
         this.cpf = cpf;
         this.dataDeAdmissao = LocalDateTime.now();
+        this.cargo = cargo;
     }
+
 
     public BigDecimal getSalario() {
         return salario;
@@ -54,15 +56,29 @@ public class Funcionario {
         return dataDeAdmissao;
     }
 
-    public BigDecimal calcularSalarioBruto(){
-        return BigDecimal.ZERO;
-    };
+    public Cargo getCargo() {
+        return cargo;
+    }
 
-    public BigDecimal calcularDescontos(){
-        return BigDecimal.ZERO;
-    };
+    public void setCargo(Cargo cargo) {
+        this.cargo = cargo;
+    }
 
-    public  BigDecimal calcularSalarioLiquido(){
+    public BigDecimal calcularSalarioBruto() {
+        return BigDecimal.ZERO;
+    }
+
+    ;
+
+    public BigDecimal calcularDescontos() {
+        return BigDecimal.ZERO;
+    }
+
+    ;
+
+    public BigDecimal calcularSalarioLiquido() {
         return calcularSalarioBruto().subtract(calcularDescontos());
-    };
+    }
+
+    ;
 }
